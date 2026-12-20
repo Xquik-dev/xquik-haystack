@@ -1,4 +1,4 @@
-# Haystack X (Twitter) dataset components by Xquik
+# Haystack X (Twitter) Dataset Components for RAG by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -8,8 +8,7 @@ These Haystack components call the Xquik API.
 Use these Haystack components by Xquik to build an X (Twitter) dataset for RAG.
 Each post becomes a Haystack `Document` with its text & metadata.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service.
-It returns the most complete X (Twitter) data.
+Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
