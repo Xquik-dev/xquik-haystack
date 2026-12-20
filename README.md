@@ -1,6 +1,7 @@
-# X (Twitter) Dataset Components for Haystack RAG by Xquik
+# Haystack X (Twitter) Dataset Components for RAG by Xquik
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 These Haystack components call the Xquik API.
 
@@ -121,6 +122,11 @@ Each tweet becomes a Haystack `Document` with this mapping.
 - `Document.meta` holds the available like, repost, reply, quote, view & bookmark counts.
 
 ## Questions
+
+### How do I build a Twitter dataset in Python for RAG or research?
+
+Run `XquikTweetSearch` or `XquikUserTweetsFetcher` in a Python Haystack pipeline.
+Each tweet returns a Haystack `Document` ready for RAG, sentiment analysis, or research.
 
 ### Do I need an X (Twitter) developer account?
 

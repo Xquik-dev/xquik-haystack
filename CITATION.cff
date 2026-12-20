@@ -3,8 +3,9 @@ message: If you use Xquik Haystack Twitter components, cite it using this metada
 title: Xquik Haystack Twitter components
 type: software
 abstract: >-
-  Haystack Twitter components for Xquik. Build a Twitter dataset for Twitter
-  RAG from tweet search & user timelines as Haystack Documents.
+  Haystack X (Twitter) components for Python RAG pipelines by Xquik.
+  Build a Twitter dataset from tweet search and user timelines.
+  Each post becomes a Haystack Document with text and metadata.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -16,6 +17,10 @@ keywords:
   - Haystack Twitter
   - Twitter RAG
   - Twitter dataset
+  - Twitter dataset for research
+  - tweet search
+  - Twitter API
+  - Python X (Twitter) API
   - Haystack
   - retrieval augmented generation
   - X API
