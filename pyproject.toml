@@ -9,7 +9,7 @@ build-backend = "hatchling.build"
 [project]
 name = "xquik-haystack"
 dynamic = ["version"]
-description = "Haystack RAG components for Twitter search and public user timelines. Not affiliated with X Corp."
+description = "Haystack RAG components for X (Twitter) dataset search, tweets, and user timelines. Not affiliated with X Corp."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
@@ -18,11 +18,17 @@ keywords = [
     "haystack-twitter",
     "xquik",
     "twitter",
+    "x-twitter",
+    "twitter-api",
+    "x-api",
+    "tweet-search",
     "twitter-search",
     "twitter-api-alternative",
+    "x-api-alternative",
     "rag",
     "twitter-dataset",
     "twitter-rag",
+    "twitter-sentiment-analysis",
     "user-timeline",
 ]
 authors = [
