@@ -45,8 +45,12 @@ def test_only_the_release_workflow_can_run() -> None:
     assert "pull_request" not in source
     assert 'tags: ["v*"]' in source
     assert "workflow_dispatch:" in source
+    assert "secrets." not in source
     lines = source.splitlines()
+    assert "permissions: {}" in lines
     assert "    environment: pypi" in lines
+    assert source.count("id-token: write") == 1
+    assert source.index("id-token: write") > source.index("  publish:")
     actions = [line.partition("uses:")[2] for line in lines if "uses:" in line]
     assert actions
     for action in actions:

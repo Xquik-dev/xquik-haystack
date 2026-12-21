@@ -21,6 +21,9 @@ keywords = [
     "x-twitter",
     "twitter-api",
     "x-api",
+    "twitter-api-python",
+    "twitter-scraper",
+    "tweet-scraper",
     "tweet-search",
     "twitter-search",
     "twitter-api-alternative",
@@ -29,6 +32,7 @@ keywords = [
     "twitter-dataset",
     "twitter-rag",
     "twitter-sentiment-analysis",
+    "twitter-timeline",
     "user-timeline",
     "x-data-api",
     "twitter-data-api",
@@ -36,6 +40,8 @@ keywords = [
     "guest-wallets",
     "mpp",
     "mcp",
+    "twitter-mcp",
+    "x-mcp",
 ]
 authors = [
     { name = "Xquik", email = "support@xquik.com" },
@@ -57,11 +63,13 @@ dependencies = ["haystack-ai==3.3.0"]
 
 [project.urls]
 Documentation = "https://docs.xquik.com/guides/haystack"
+Homepage = "https://docs.xquik.com/guides/haystack"
 Signup = "https://dashboard.xquik.com/en/signup"
 Pricing = "https://docs.xquik.com/guides/billing"
 LLMs = "https://xquik.com/llms.txt"
 Issues = "https://github.com/Xquik-dev/xquik-haystack/issues"
 Source = "https://github.com/Xquik-dev/xquik-haystack"
+"Xquik API Reference" = "https://docs.xquik.com/api-reference/overview"
 
 [tool.hatch.version]
 source = "vcs"
