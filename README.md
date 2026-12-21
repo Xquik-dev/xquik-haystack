@@ -195,6 +195,14 @@ Code Mode loads 4 tools: `docs`, `search`, `execute`, and `whoami`.
 Read-only documentation search runs at `https://docs.xquik.com/mcp`.
 Follow the [MCP guide](https://docs.xquik.com/mcp/overview) for client setup.
 
+## Migrate from TwitterAPI.io
+
+TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
+Replace TwitterAPI.io document loaders in Haystack RAG pipelines with `XquikTweetSearch` and `XquikUserTweetsFetcher`.
+Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
+Empty calls, retries, failed requests, and filtered rows cost 0 credits.
+Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for full route mappings.
+
 ## Questions
 
 ### How do I build a Twitter dataset in Python for RAG or research?
