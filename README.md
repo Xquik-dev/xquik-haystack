@@ -1,4 +1,4 @@
-# Haystack X (Twitter) Dataset Components for RAG by Xquik
+# Haystack X (Twitter) dataset components for RAG by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -6,8 +6,8 @@
 These Haystack components call the Xquik X (Twitter) API in Python.
 
 Use this Python X (Twitter) scraper by Xquik to build an X (Twitter) dataset.
-Run X (Twitter) search, scrape tweets & read any X (Twitter) timeline for RAG.
-Each post becomes a Haystack `Document` with its text & metadata.
+Run Twitter search, tweet search, scrape tweets & read any Twitter timeline for RAG.
+Each public tweet becomes a Haystack `Document` with text & tweet metadata.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -37,7 +37,7 @@ export XQUIK_API_KEY=xq_your_key
 ## Build an X (Twitter) dataset for RAG
 
 Each `Document` in `dataset` is ready to embed & store.
-Run X (Twitter) search without an X (Twitter) developer account.
+Run Twitter search without account credentials or an X (Twitter) developer account.
 
 ```python
 from haystack.utils import Secret
@@ -70,8 +70,8 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 
 | Task | Haystack component | Xquik route | Output |
 | --- | --- | --- | --- |
-| Run X (Twitter) search for RAG | `XquikTweetSearch` | `GET /x/tweets/search` | Matching posts as `Document` objects |
-| Fetch an X (Twitter) timeline | `XquikUserTweetsFetcher` | `GET /x/users/{id}/tweets` | Recent user posts as `Document` objects |
+| Run X (Twitter) search for RAG | `XquikTweetSearch` | `GET /x/tweets/search` | Matching Twitter posts as `Document` objects |
+| Fetch an X (Twitter) timeline | `XquikUserTweetsFetcher` | `GET /x/users/{id}/tweets` | Recent user tweets as `Document` objects |
 
 Import both read-only components from the Haystack integration namespace.
 
@@ -80,15 +80,19 @@ from haystack_integrations.components.websearch.xquik import XquikTweetSearch, X
 ```
 
 Both components read `XQUIK_API_KEY` by default and accept a Haystack `Secret`.
-They send `x-api-key` and `xquik-api-contract: 2026-04-29` headers.
+They call `https://xquik.com/api/v1` with `x-api-key` and `xquik-api-contract: 2026-04-29` headers.
+Both support sync `run` and async `run_async` calls with cursor pagination.
 Results include `documents`, `links`, `has_more` & `next_cursor`.
 
 Use an [Xquik SDK](https://docs.xquik.com/sdks) for follower exports or posting.
 
 ## Search tweets in a Haystack pipeline
 
-Search tweets by date, keyword, or author with X (Twitter) search by date.
+Run advanced Twitter search & Twitter scraping in Python for RAG pipelines.
+Search tweets by date with `since_time` and `until_time`.
+Use `since:` and `until:` operators for X (Twitter) search by date.
 Pass X (Twitter) search operators to `query` for X (Twitter) search user filters.
+Set `top_k` (default 20), `query_type` (`Latest` or `Top`), or `extra_params`.
 
 ```python
 from haystack import Pipeline
@@ -106,7 +110,8 @@ documents = result["x_search"]["documents"]
 
 ## Fetch an X (Twitter) timeline
 
-Fetch recent posts from any public X (Twitter) timeline in Python.
+Fetch recent public tweets from any Twitter timeline in Python.
+Pass `include_replies` or `include_parent_tweet` to pull reply context with each post.
 
 ```python
 from haystack.utils import Secret
@@ -128,28 +133,34 @@ Each tweet becomes a Haystack `Document` with this mapping.
 - `Document.meta["author"]` holds the available author identity & verification data.
 - `Document.meta` holds the available like, repost, reply, quote, view & bookmark counts.
 
-## X (Twitter) API pricing
+## X (Twitter) API pricing and rate limits
 
-Pay-as-you-go X (Twitter) API pricing starts at $0.00015 per tweet or profile.
-Monthly plans cost up to 20% less.
-Read the [billing guide](https://docs.xquik.com/guides/billing) for current plans and limits.
+Pay-as-you-go X (Twitter) API pricing costs $0.00015 per delivered tweet or profile.
+Empty filtered searches cost nothing.
+Monthly plans start at $20 a month, down to $0.00012 per credit on Business.
+That saves up to 20% per credit, and unused plan credits carry over.
+Compare live [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) and X (Twitter) API cost before scaling.
+
+Read endpoints allow 500 requests per second per account.
+Requests over the limit return HTTP `429` (`rate_limit_exceeded`) with a `Retry-After` header.
+See the [rate limits guide](https://docs.xquik.com/guides/rate-limits) to avoid Twitter rate limit exceeded errors.
 
 ## Questions
 
 ### How do I build a Twitter dataset in Python for RAG or research?
 
 Run `XquikTweetSearch` or `XquikUserTweetsFetcher` in a Python Haystack pipeline.
-Scrape X (Twitter) data into Haystack `Document` records.
-Use them for RAG, X (Twitter) sentiment analysis, or research.
+Scrape X (Twitter) data into Haystack `Document` records with structured tweet metadata.
+Use them for RAG, X (Twitter) sentiment analysis, tweet sentiment analysis, or research.
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads run on Xquik's infrastructure with only an Xquik API key.
+No. Public reads run on Xquik's infrastructure with 1 Xquik API key.
 Connected X (Twitter) accounts power posting and write actions, never public reads.
 
 ### Is this the official X (Twitter) API?
 
-No. Xquik is an independent X (Twitter) API alternative with its own REST API.
+No. Xquik is an independent [X (Twitter) API alternative](https://docs.xquik.com/alternatives/x-api) with its own REST API.
 This Python X (Twitter) API package calls Xquik, not the official X (Twitter) API.
 
 ## More Xquik tools
