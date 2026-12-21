@@ -3,9 +3,10 @@
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-These Haystack components call the Xquik API.
+These Haystack components call the Xquik X (Twitter) API in Python.
 
-Use these Haystack components by Xquik to build an X (Twitter) dataset for RAG.
+Use this Python X (Twitter) scraper by Xquik to build an X (Twitter) dataset.
+Run X (Twitter) search, scrape tweets & read any X (Twitter) timeline for RAG.
 Each post becomes a Haystack `Document` with its text & metadata.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
@@ -27,7 +28,7 @@ The package needs Python 3.10 or newer.
 pip install xquik-haystack
 ```
 
-Copy a key from [your Xquik account](https://dashboard.xquik.com/en/account?tab=api-keys), then set it in your shell.
+Copy an X (Twitter) API key from [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys), then set it.
 
 ```bash
 export XQUIK_API_KEY=xq_your_key
@@ -36,6 +37,7 @@ export XQUIK_API_KEY=xq_your_key
 ## Build an X (Twitter) dataset for RAG
 
 Each `Document` in `dataset` is ready to embed & store.
+Run X (Twitter) search without an X (Twitter) developer account.
 
 ```python
 from haystack.utils import Secret
@@ -68,8 +70,8 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 
 | Task | Haystack component | Xquik route | Output |
 | --- | --- | --- | --- |
-| Search tweets for RAG | `XquikTweetSearch` | `GET /x/tweets/search` | Matching posts as `Document` objects |
-| Retrieve a user's timeline | `XquikUserTweetsFetcher` | `GET /x/users/{id}/tweets` | Recent user posts as `Document` objects |
+| Run X (Twitter) search for RAG | `XquikTweetSearch` | `GET /x/tweets/search` | Matching posts as `Document` objects |
+| Fetch an X (Twitter) timeline | `XquikUserTweetsFetcher` | `GET /x/users/{id}/tweets` | Recent user posts as `Document` objects |
 
 Import both read-only components from the Haystack integration namespace.
 
@@ -85,6 +87,9 @@ Use an [Xquik SDK](https://docs.xquik.com/sdks) for follower exports or posting.
 
 ## Search tweets in a Haystack pipeline
 
+Search tweets by date, keyword, or author with X (Twitter) search by date.
+Pass X (Twitter) search operators to `query` for X (Twitter) search user filters.
+
 ```python
 from haystack import Pipeline
 from haystack.utils import Secret
@@ -99,7 +104,9 @@ result = pipeline.run({"x_search": {"query": "haystack ai"}})
 documents = result["x_search"]["documents"]
 ```
 
-## Fetch user posts
+## Fetch an X (Twitter) timeline
+
+Fetch recent posts from any public X (Twitter) timeline in Python.
 
 ```python
 from haystack.utils import Secret
@@ -121,22 +128,29 @@ Each tweet becomes a Haystack `Document` with this mapping.
 - `Document.meta["author"]` holds the available author identity & verification data.
 - `Document.meta` holds the available like, repost, reply, quote, view & bookmark counts.
 
+## X (Twitter) API pricing
+
+Pay-as-you-go X (Twitter) API pricing starts at $0.00015 per tweet or profile.
+Monthly plans cost up to 20% less.
+Read the [billing guide](https://docs.xquik.com/guides/billing) for current plans and limits.
+
 ## Questions
 
 ### How do I build a Twitter dataset in Python for RAG or research?
 
 Run `XquikTweetSearch` or `XquikUserTweetsFetcher` in a Python Haystack pipeline.
-Each tweet returns a Haystack `Document` ready for RAG, sentiment analysis, or research.
+Scrape X (Twitter) data into Haystack `Document` records.
+Use them for RAG, X (Twitter) sentiment analysis, or research.
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key.
-Private reads & account actions need a connected X (Twitter) account.
+No. Public reads run on Xquik's infrastructure with only an Xquik API key.
+Connected X (Twitter) accounts power posting and write actions, never public reads.
 
 ### Is this the official X (Twitter) API?
 
-No. Xquik runs its own REST API.
-This package calls that API, not the official X (Twitter) API.
+No. Xquik is an independent X (Twitter) API alternative with its own REST API.
+This Python X (Twitter) API package calls Xquik, not the official X (Twitter) API.
 
 ## More Xquik tools
 
