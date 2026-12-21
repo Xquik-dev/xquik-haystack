@@ -46,6 +46,7 @@ def test_only_the_release_workflow_can_run() -> None:
     assert 'tags: ["v*"]' in source
     assert "workflow_dispatch:" in source
     lines = source.splitlines()
+    assert "    environment: pypi" in lines
     actions = [line.partition("uses:")[2] for line in lines if "uses:" in line]
     assert actions
     for action in actions:
