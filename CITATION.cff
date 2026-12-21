@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: If you use Xquik Haystack Twitter components, cite it using this metadata.
-title: Xquik Haystack Twitter components
+title: Xquik Haystack X (Twitter) Dataset Components
 type: software
 abstract: >-
-  Haystack X (Twitter) components for Python RAG pipelines by Xquik.
-  Build a Twitter dataset from tweet search and user timelines.
-  Each post becomes a Haystack Document with text and metadata.
+  Haystack X (Twitter) components & X (Twitter) data API client for Python RAG
+  pipelines by Xquik. Build a Twitter dataset from tweet search and user
+  timelines, turning each post into a Haystack Document with text and metadata.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -24,3 +24,4 @@ keywords:
   - Haystack
   - retrieval augmented generation
   - X API
+  - X (Twitter) data API

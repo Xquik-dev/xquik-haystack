@@ -9,7 +9,7 @@ build-backend = "hatchling.build"
 [project]
 name = "xquik-haystack"
 dynamic = ["version"]
-description = "Haystack RAG components for X (Twitter) dataset, Twitter search, and user timelines. Not affiliated with X Corp."
+description = "Haystack RAG components for X (Twitter) data API, Twitter search, datasets, and user timelines from $0.00015 per result. Not affiliated with X Corp."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
@@ -30,6 +30,12 @@ keywords = [
     "twitter-rag",
     "twitter-sentiment-analysis",
     "user-timeline",
+    "x-data-api",
+    "twitter-data-api",
+    "pay-per-use",
+    "guest-wallets",
+    "mpp",
+    "mcp",
 ]
 authors = [
     { name = "Xquik", email = "support@xquik.com" },
@@ -51,6 +57,9 @@ dependencies = ["haystack-ai==3.3.0"]
 
 [project.urls]
 Documentation = "https://docs.xquik.com/guides/haystack"
+Signup = "https://dashboard.xquik.com/en/signup"
+Pricing = "https://docs.xquik.com/guides/billing"
+LLMs = "https://xquik.com/llms.txt"
 Issues = "https://github.com/Xquik-dev/xquik-haystack/issues"
 Source = "https://github.com/Xquik-dev/xquik-haystack"
 
