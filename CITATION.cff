@@ -4,8 +4,9 @@ title: Xquik Haystack X (Twitter) Dataset Components
 type: software
 abstract: >-
   Haystack X (Twitter) components & X (Twitter) data API client for Python RAG
-  pipelines by Xquik. Build a Twitter dataset from tweet search and user
-  timelines, turning each post into a Haystack Document with text and metadata.
+  pipelines by Xquik from $0.00015 per result. Build a Twitter dataset of posts
+  and tweets from tweet search and user timelines, turning each post into a
+  Haystack Document with text and metadata. Not affiliated with X Corp.
 authors:
   - name: Xquik
     website: https://xquik.com
