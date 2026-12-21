@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
@@ -36,8 +37,19 @@ def test_public_metadata_has_affiliation_notices() -> None:
     assert COMPACT_AFFILIATION_NOTICE in pyproject
 
 
-def test_repository_has_no_github_actions_workflows() -> None:
-    assert not (ROOT / ".github" / "workflows").exists()
+def test_only_the_release_workflow_can_run() -> None:
+    workflows = ROOT / ".github" / "workflows"
+    release = workflows / "release.yml"
+    assert list(workflows.iterdir()) == [release]
+    source = release.read_text(encoding="utf-8")
+    assert "pull_request" not in source
+    assert 'tags: ["v*"]' in source
+    assert "workflow_dispatch:" in source
+    lines = source.splitlines()
+    actions = [line.partition("uses:")[2] for line in lines if "uses:" in line]
+    assert actions
+    for action in actions:
+        assert re.fullmatch(r" [\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+", action)
 
 
 def test_source_files_have_copyright_and_license_notices() -> None:
