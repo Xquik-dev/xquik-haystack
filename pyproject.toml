@@ -15,6 +15,8 @@ requires-python = ">=3.10"
 license = "Apache-2.0"
 keywords = [
     "haystack",
+    "haystack-ai",
+    "haystack-component",
     "haystack-twitter",
     "xquik",
     "twitter",
@@ -23,12 +25,18 @@ keywords = [
     "x-api",
     "twitter-api-python",
     "twitter-scraper",
+    "twitter-scraper-python",
     "tweet-scraper",
     "tweet-search",
     "twitter-search",
+    "search-tweets",
     "twitter-api-alternative",
     "x-api-alternative",
+    "twitterapi-io-alternative",
+    "twitterapi-io",
     "rag",
+    "llm",
+    "twitter-data",
     "twitter-dataset",
     "twitter-rag",
     "twitter-sentiment-analysis",
@@ -66,6 +74,7 @@ Documentation = "https://docs.xquik.com/guides/haystack"
 Homepage = "https://docs.xquik.com/guides/haystack"
 Signup = "https://dashboard.xquik.com/en/signup"
 Pricing = "https://docs.xquik.com/guides/billing"
+"TwitterAPI.io Migration" = "https://docs.xquik.com/alternatives/twitterapi-io"
 LLMs = "https://xquik.com/llms.txt"
 Issues = "https://github.com/Xquik-dev/xquik-haystack/issues"
 Source = "https://github.com/Xquik-dev/xquik-haystack"

@@ -7,7 +7,8 @@ These Haystack components call the Xquik X (Twitter) data API in Python.
 
 Use this Python X (Twitter) scraper by Xquik to build an X (Twitter) dataset.
 Run Twitter search, tweet search, scrape tweets & read any Twitter timeline for RAG.
-Each public tweet becomes a Haystack `Document` with text & tweet metadata.
+Each public X (Twitter) post or tweet becomes a Haystack `Document` with text & structured metadata.
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, or USD 0.15 per 1,000 results.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -38,7 +39,7 @@ export XQUIK_API_KEY=xq_your_key
 ## Build an X (Twitter) dataset for RAG
 
 Each `Document` in `dataset` is ready to embed & store.
-Run Twitter search without account credentials or an X (Twitter) developer account.
+Public reads and search run on Xquik's own infrastructure without an X account or an X (Twitter) developer account.
 
 ```python
 from haystack.utils import Secret
@@ -93,7 +94,7 @@ Run advanced Twitter search & Twitter scraping in Python for RAG pipelines.
 Search tweets by date with `since_time` and `until_time`.
 Use `since:` and `until:` operators for X (Twitter) search by date.
 Pass X (Twitter) search operators to `query` for X (Twitter) search user filters.
-Set `top_k` (default 20), `query_type` (`Latest` or `Top`), or `extra_params`.
+Set `top_k` (default 20), `query_type` (`Latest` or `Top`), `timeout` (default 10 seconds), `max_retries` (default 3), or `extra_params`.
 
 ```python
 from haystack import Pipeline
@@ -109,9 +110,20 @@ result = pipeline.run({"x_search": {"query": "haystack ai"}})
 documents = result["x_search"]["documents"]
 ```
 
+Paginate multi-page datasets with `has_more` and `next_cursor`.
+
+```python
+page = search.run(query="haystack ai", top_k=50)
+documents = list(page["documents"])
+while page["has_more"] and page["next_cursor"]:
+    page = search.run(query="haystack ai", top_k=50, cursor=page["next_cursor"])
+    documents.extend(page["documents"])
+```
+
 ## Fetch an X (Twitter) timeline
 
 Fetch recent public tweets from any Twitter timeline in Python.
+Pass `user_id` as a username or numeric X user ID, and use `cursor` to read earlier pages.
 Pass `include_replies` or `include_parent_tweet` to pull reply context with each post.
 
 ```python
@@ -126,13 +138,14 @@ documents = result["documents"]
 
 ## Document mapping
 
-Each tweet becomes a Haystack `Document` with this mapping.
+Each post or tweet becomes a Haystack `Document` with this mapping.
 
 - `Document.content` holds the tweet text, or an empty string when text is missing.
-- `Document.meta["endpoint"]` names the Xquik endpoint family the component used.
-- `Document.meta` holds the available `id`, `url` & `created_at` source values.
-- `Document.meta["author"]` holds the available author identity & verification data.
-- `Document.meta` holds the available like, repost, reply, quote, view & bookmark counts.
+- `Document.meta["endpoint"]` names the Xquik endpoint family (`x.tweets.search` or `x.users.tweets`).
+- `Document.meta` holds the available `id`, `url`, `created_at`, `lang`, and `conversation_id` values.
+- `Document.meta` holds reply and quote fields (`in_reply_to_id`, `in_reply_to_user_id`, `in_reply_to_username`, `is_reply`, and `is_quote_status`).
+- `Document.meta["author"]` holds the available `id`, `username`, `name`, and `verified` fields.
+- `Document.meta` holds the available `like_count`, `retweet_count`, `reply_count`, `quote_count`, `view_count`, and `bookmark_count` metrics.
 
 ## X (Twitter) API pricing and rate limits
 
@@ -145,7 +158,7 @@ Monthly plans save up to 20% versus PAYG, and unused plan credits carry over eve
 | PAYG top-up | USD 10 minimum | 66,666 | USD 0.00015 | Baseline |
 | Starter | USD 20 a month | 140,000 | USD 0.000143 | 4% |
 | Pro | USD 99 a month | 770,000 | USD 0.000129 | 14% |
-| Business | USD 199 a month | 1.67M | USD 0.000119 | 20% |
+| Business | USD 199 a month | 1,670,000 | USD 0.000119 | 20% |
 
 Xquik has no free plan and offers no free tier on marketplaces.
 Across Xquik products, action credit costs follow this schedule.
@@ -160,12 +173,15 @@ Across Xquik products, action credit costs follow this schedule.
 Compare live [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or manage plans in [billing](https://dashboard.xquik.com/en/billing).
 
 Read endpoints allow 500 requests per second per account.
+Change endpoints allow 6,000 requests per minute, and connected-account X actions allow 120 requests per minute.
+Every authenticated response sends `RateLimit-Policy` and `RateLimit` headers.
 Requests over the limit return HTTP `429` with code `rate_limit_exceeded` and a `Retry-After` header.
 See the [rate limits guide](https://docs.xquik.com/guides/rate-limits) to avoid Twitter rate limit exceeded errors.
 
-## Accountless access and remote MCP
+## Accountless access, monitors, and remote MCP
 
-Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at USD 10, up to USD 250, with no Xquik signup or connected X account.
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at USD 10, up to USD 250, with no Xquik signup or X developer account.
+Public reads and search run on Xquik's own infrastructure, while connected X accounts serve only posting and write actions.
 Eligible paid reads cost USD 0.00015 per result.
 They include tweet search on `GET /x/tweets/search` and user timelines on `GET /x/users/{id}/tweets`.
 Confirm the amount first, then create a hosted checkout with a UUID v4 `Idempotency-Key` generated by `uuidgen`.
@@ -184,9 +200,14 @@ Then send `Authorization: Bearer <guest_key>` to eligible paid-read REST routes 
 `XquikTweetSearch` and `XquikUserTweetsFetcher` send `x-api-key` for account API keys.
 
 Direct [MPP](https://docs.xquik.com/mpp/quickstart) HTTP 402 per-request payments with Tempo USDC cover only the 21 fixed-price GET routes marked with `x-payment-info` in the [OpenAPI schema](https://xquik.com/openapi.yaml).
-Those 21 routes cover single tweet lookups, tweet translation and embed, X Articles at USD 0.000750, single user profiles, follow checks, `GET /x/trends` and `GET /trends`, community info and analytics, list info, broadcasts, Spaces and replays, and 7 sports game routes.
+Those 21 routes cover single tweets, tweet translations, tweet embeds, user profiles, follow checks, X Articles at USD 0.00075, `GET /x/trends`, and `GET /trends`.
+They also cover community info, community analytics, list info, broadcasts, Spaces, Space replays, and 7 sports game routes.
 Direct MPP never covers tweet search on `GET /x/tweets/search` or user timelines on `GET /x/users/{id}/tweets`.
 Use an account API key or a prepaid Guest Wallet for search and timelines.
+
+For continuous RAG indexing, pair Xquik monitors (`POST /api/v1/monitors`, `POST /api/v1/monitors/keywords`, or `POST /api/v1/monitors/posts`) with signed webhooks or Server-Sent Events at `GET /api/v1/events/stream`.
+Webhook deliveries carry `X-Xquik-Signature` (`sha256=` HMAC-SHA256 of `<timestamp>.<nonce>.<rawBody>`), `X-Xquik-Timestamp`, and `X-Xquik-Nonce`.
+Read [webhook verification](https://docs.xquik.com/webhooks/verification) for validation details.
 
 For AI agents and coding tools, connect the hosted Streamable HTTP remote MCP server at `https://xquik.com/mcp`.
 Claude uses `https://xquik.com/mcp?app=claude` and ChatGPT uses `https://xquik.com/mcp?app=chatgpt` with OAuth 2.1.
@@ -213,10 +234,31 @@ Remove API keys, credentials, cookies, and private data before you send a report
 ## Migrate from TwitterAPI.io
 
 TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
-Replace TwitterAPI.io document loaders in Haystack RAG pipelines with `XquikTweetSearch` and `XquikUserTweetsFetcher`.
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
-Empty calls, retries, failed requests, and filtered rows cost 0 credits.
-Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for full route mappings.
+Empty searches, retries, failed requests, and filtered rows cost 0 credits.
+Both APIs authenticate with the `x-api-key` header and paginate with `next_cursor` and `cursor`.
+Replace retired TwitterAPI.io loaders in Haystack RAG pipelines with `XquikTweetSearch` and `XquikUserTweetsFetcher`.
+
+| Retired TwitterAPI.io route | Haystack or Python replacement | Key parameter changes |
+| --- | --- | --- |
+| `GET /twitter/tweet/advanced_search` | `XquikTweetSearch` (`GET /x/tweets/search`) | Sends `q`, `queryType`, `limit`, `cursor`, `sinceTime`, and `untilTime` |
+| `GET /twitter/user/last_tweets` | `XquikUserTweetsFetcher` (`GET /x/users/{id}/tweets`) | Pass `user_id` (username or ID), `include_replies`, `include_parent_tweet`, and `cursor` |
+| `GET /twitter/user/info`, `/followers`, `/replies`, `/trends` | `pip install x_twitter_scraper` or `https://xquik.com/api/v1` | Keep `x-api-key` and move target IDs into the path |
+| `POST /oapi/tweet_filter/add_rule` and WebSocket | `POST /api/v1/monitors/keywords` and `GET /api/v1/events/stream` | Rename `value` to `query`, or use signed `X-Xquik-Signature` webhooks |
+
+Replace a custom TwitterAPI.io `requests.get` loader with 3 lines of Python.
+
+```python
+from haystack.utils import Secret
+from haystack_integrations.components.websearch.xquik import XquikTweetSearch
+
+search = XquikTweetSearch(api_key=Secret.from_env_var("XQUIK_API_KEY"), top_k=20)
+documents = search.run(query="from:NASA", query_type="Latest")["documents"]
+```
+
+Public reads and search run on Xquik's own infrastructure without an X account or login cookies.
+Connected X accounts serve only posting and write actions.
+Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for every route mapping.
 
 ## Questions
 
@@ -228,7 +270,7 @@ Use them for RAG, X (Twitter) sentiment analysis, tweet sentiment analysis, or r
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads run on Xquik's infrastructure with 1 Xquik API key and no X (Twitter) developer account.
+No. Public reads and search run on Xquik's own infrastructure with 1 Xquik API key and no X (Twitter) developer account.
 Connected X accounts serve only posting and write actions.
 
 ### Is this the official X (Twitter) API?
