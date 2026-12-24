@@ -8,7 +8,7 @@ These Haystack components call the Xquik X (Twitter) data API in Python.
 Use this Python X (Twitter) scraper by Xquik to build an X (Twitter) dataset.
 Run Twitter search, tweet search, scrape tweets & read any Twitter timeline for RAG.
 Each public X (Twitter) post or tweet becomes a Haystack `Document` with text & structured metadata.
-Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, or USD 0.15 per 1,000 results.
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -17,7 +17,7 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -158,7 +158,7 @@ Monthly plans save up to 20% versus PAYG, and unused plan credits carry over eve
 | PAYG top-up | USD 10 minimum | 66,666 | USD 0.00015 | Baseline |
 | Starter | USD 20 a month | 140,000 | USD 0.000143 | 4% |
 | Pro | USD 99 a month | 770,000 | USD 0.000129 | 14% |
-| Business | USD 199 a month | 1,670,000 | USD 0.000119 | 20% |
+| Business | USD 199 a month | 1,670,000 | USD 0.00012 | 20% |
 
 Xquik has no free plan and offers no free tier on marketplaces.
 Across Xquik products, action credit costs follow this schedule.
