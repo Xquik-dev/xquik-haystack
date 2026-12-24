@@ -163,7 +163,7 @@ Monthly plans save up to 20% versus PAYG, and unused plan credits carry over eve
 Xquik has no free plan and offers no free tier on marketplaces.
 Across Xquik products, action credit costs follow this schedule.
 
-- Public reads for tweets, profiles, followers, and trends cost 1 credit per delivered result.
+- Public reads for tweets, profiles, and followers cost 1 credit per delivered result, and trend reads cost 1 credit per request.
 - AI post analysis costs 2 credits per analyzed post, and X Articles cost 5 credits per article.
 - Posts and replies cost 30 credits each, plus 2 credits per started MB of attached media.
 - DMs and standard writes such as likes, reposts, follows, bookmarks, and media uploads cost 10 credits each.
@@ -235,7 +235,7 @@ Remove API keys, credentials, cookies, and private data before you send a report
 
 TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
-Empty searches, retries, failed requests, and filtered rows cost 0 credits.
+Empty searches, failed requests, and filtered rows cost 0 credits.
 Both APIs authenticate with the `x-api-key` header and paginate with `next_cursor` and `cursor`.
 Replace retired TwitterAPI.io loaders in Haystack RAG pipelines with `XquikTweetSearch` and `XquikUserTweetsFetcher`.
 
