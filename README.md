@@ -1,4 +1,4 @@
-# Haystack X (Twitter) Dataset Components for RAG by Xquik
+# Haystack X (Twitter) dataset components for RAG by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
