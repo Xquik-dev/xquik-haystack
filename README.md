@@ -167,7 +167,7 @@ Across Xquik products, action credit costs follow this schedule.
 - AI post analysis costs 2 credits per analyzed post, and X Articles cost 5 credits per article.
 - Posts and replies cost 30 credits each, plus 2 credits per started MB of attached media.
 - DMs and standard writes such as likes, reposts, follows, bookmarks, and media uploads cost 10 credits each.
-- Active account, keyword, and post monitors cost 30 credits per active monitor-hour.
+- Active account and post monitors cost 40 credits per active monitor-hour, and active keyword monitors cost 60 credits per active monitor-hour.
 - Empty, failed, bad-input, and filter-excluded calls cost 0 credits.
 
 Compare live [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or manage plans in [billing](https://dashboard.xquik.com/en/billing).
