@@ -173,10 +173,9 @@ Across Xquik products, action credit costs follow this schedule.
 
 Compare live [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or manage plans in [billing](https://dashboard.xquik.com/en/billing).
 
-Read endpoints allow 500 requests per second per account.
-Change endpoints allow 6,000 requests per minute, and connected-account X actions allow 120 requests per minute.
+Standard X (Twitter) API rate limits allow 500 reads per second and 6,000 changes per minute per account, including connected X write actions.
 Every authenticated response sends `RateLimit-Policy` and `RateLimit` headers.
-Requests over the limit return HTTP `429` with code `rate_limit_exceeded` and a `Retry-After` header.
+Requests over a limit return HTTP `429` with code `rate_limit_exceeded` and a `Retry-After` header.
 See the [rate limits guide](https://docs.xquik.com/guides/rate-limits) to avoid Twitter rate limit exceeded errors.
 
 ## Accountless access, monitors, and remote MCP
