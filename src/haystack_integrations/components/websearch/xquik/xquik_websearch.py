@@ -209,7 +209,7 @@ class XquikTweetSearch:
 @component
 class XquikUserTweetsFetcher:
     """
-    Fetch a public Twitter timeline as Haystack `Document` objects.
+    Fetch a Twitter timeline as Haystack `Document` objects.
 
     Calls `GET /x/users/{id}/tweets`.
     """

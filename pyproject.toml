@@ -14,17 +14,17 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 keywords = [
-  "haystack",
-  "haystack-ai",
-  "haystack-twitter",
-  "twitter-api",
-  "x-api",
-  "twitter-scraper",
-  "twitter-dataset",
-  "twitter-search",
-  "twitter-api-python",
-  "rag",
-  "xquik",
+    "haystack",
+    "haystack-ai",
+    "haystack-twitter",
+    "twitter-api",
+    "x-api",
+    "twitter-scraper",
+    "twitter-dataset",
+    "twitter-search",
+    "twitter-api-python",
+    "rag",
+    "xquik",
 ]
 authors = [
     { name = "Xquik", email = "support@xquik.com" },
