@@ -46,7 +46,7 @@ def _tweet_outputs(run: Callable[_RunParams, _RunResult]) -> Callable[_RunParams
 @component
 class XquikTweetSearch:
     """
-    Search public tweets and return Haystack `Document` objects.
+    Search tweets and return Haystack `Document` objects.
 
     Calls `GET /x/tweets/search`.
     """
@@ -98,7 +98,7 @@ class XquikTweetSearch:
         until_time: str | None = None,
     ) -> TweetsResult:
         """
-        Search public tweets.
+        Search tweets.
 
         :param query:
             Twitter search query, including supported operators.
@@ -145,7 +145,7 @@ class XquikTweetSearch:
         until_time: str | None = None,
     ) -> TweetsResult:
         """
-        Search public tweets asynchronously.
+        Search tweets asynchronously.
 
         :param query:
             Twitter search query, including supported operators.
@@ -209,7 +209,7 @@ class XquikTweetSearch:
 @component
 class XquikUserTweetsFetcher:
     """
-    Fetch a public Twitter timeline as Haystack `Document` objects.
+    Fetch a Twitter timeline as Haystack `Document` objects.
 
     Calls `GET /x/users/{id}/tweets`.
     """
@@ -224,7 +224,7 @@ class XquikUserTweetsFetcher:
         max_retries: int = 3,
     ) -> None:
         """
-        Configure public user timeline retrieval.
+        Configure user timeline retrieval.
 
         :param api_key:
             Xquik API key. Defaults to `XQUIK_API_KEY`.
@@ -255,7 +255,7 @@ class XquikUserTweetsFetcher:
         include_parent_tweet: bool | None = None,
     ) -> TweetsResult:
         """
-        Fetch recent public tweets from one user.
+        Fetch recent tweets from one user.
 
         :param user_id:
             X user ID or username.
@@ -293,7 +293,7 @@ class XquikUserTweetsFetcher:
         include_parent_tweet: bool | None = None,
     ) -> TweetsResult:
         """
-        Fetch recent public tweets asynchronously.
+        Fetch recent tweets asynchronously.
 
         :param user_id:
             X user ID or username.

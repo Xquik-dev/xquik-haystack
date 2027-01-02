@@ -9,47 +9,22 @@ build-backend = "hatchling.build"
 [project]
 name = "xquik-haystack"
 dynamic = ["version"]
-description = "Haystack RAG components for Xquik, the cheapest X (Twitter) data API for posts, tweets, Twitter search, datasets, and user timelines from $0.00015 per result. Not affiliated with X Corp."
+description = "Haystack RAG components for Xquik, the cheapest Twitter API and X scraper for tweets, Twitter search, datasets, and timelines from $0.00015 per result. Not affiliated with X Corp."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 keywords = [
     "haystack",
     "haystack-ai",
-    "haystack-component",
     "haystack-twitter",
-    "xquik",
-    "twitter",
-    "x-twitter",
     "twitter-api",
     "x-api",
-    "twitter-api-python",
     "twitter-scraper",
-    "twitter-scraper-python",
-    "tweet-scraper",
-    "tweet-search",
-    "twitter-search",
-    "search-tweets",
-    "twitter-api-alternative",
-    "x-api-alternative",
-    "twitterapi-io-alternative",
-    "twitterapi-io",
-    "rag",
-    "llm",
-    "twitter-data",
     "twitter-dataset",
-    "twitter-rag",
-    "twitter-sentiment-analysis",
-    "twitter-timeline",
-    "user-timeline",
-    "x-data-api",
-    "twitter-data-api",
-    "pay-per-use",
-    "guest-wallets",
-    "mpp",
-    "mcp",
-    "twitter-mcp",
-    "x-mcp",
+    "twitter-search",
+    "twitter-api-python",
+    "rag",
+    "xquik",
 ]
 authors = [
     { name = "Xquik", email = "support@xquik.com" },

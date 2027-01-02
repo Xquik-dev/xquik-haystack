@@ -1,4 +1,4 @@
-# Haystack X (Twitter) dataset components for RAG by Xquik
+# Haystack Twitter dataset & X scraper components for RAG by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -7,7 +7,7 @@ These Haystack components call the Xquik X (Twitter) data API in Python.
 
 Use this Python X (Twitter) scraper by Xquik to build an X (Twitter) dataset.
 Run Twitter search, tweet search, scrape tweets & read any Twitter timeline for RAG.
-Each public X (Twitter) post or tweet becomes a Haystack `Document` with text & structured metadata.
+Each X (Twitter) post or tweet becomes a Haystack `Document` with text & structured metadata.
 Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
@@ -39,7 +39,7 @@ export XQUIK_API_KEY=xq_your_key
 ## Build an X (Twitter) dataset for RAG
 
 Each `Document` in `dataset` is ready to embed & store.
-Public reads need no X developer account and no connected X account.
+Reads need no X developer account and no connected X account.
 Posting and other writes need a connected X account.
 
 ```python
@@ -123,7 +123,7 @@ while page["has_more"] and page["next_cursor"]:
 
 ## Fetch an X (Twitter) timeline
 
-Fetch recent public tweets from any Twitter timeline in Python.
+Fetch recent tweets from any Twitter timeline in Python.
 Pass `user_id` as a username or numeric X user ID, and use `cursor` to read earlier pages.
 Pass `include_replies` or `include_parent_tweet` to pull reply context with each post.
 
@@ -164,7 +164,7 @@ Monthly plans save up to 20% versus PAYG, and unused plan credits carry over eve
 Xquik has no free plan and offers no free tier on marketplaces.
 Across Xquik products, action credit costs follow this schedule.
 
-- Public reads for tweets, profiles, and followers cost 1 credit per delivered result, and trend reads cost 1 credit per request.
+- Reads for tweets, profiles, and followers cost 1 credit per delivered result, and trend reads cost 1 credit per request.
 - AI post analysis costs 2 credits per analyzed post, and X Articles cost 5 credits per article.
 - Posts and replies cost 30 credits each, plus 2 credits per started MB of attached media.
 - DMs and standard writes such as likes, reposts, follows, bookmarks, and media uploads cost 10 credits each.
@@ -255,7 +255,7 @@ search = XquikTweetSearch(api_key=Secret.from_env_var("XQUIK_API_KEY"), top_k=20
 documents = search.run(query="from:NASA", query_type="Latest")["documents"]
 ```
 
-Public reads need no login cookies.
+Reads need no login cookies.
 Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for every route mapping.
 
 ## Questions
@@ -268,7 +268,7 @@ Use them for RAG, X (Twitter) sentiment analysis, tweet sentiment analysis, or r
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key or a prepaid guest wallet.
+No. Reads need only an Xquik API key or a prepaid guest wallet.
 Posting and other writes need a connected X account.
 
 ### Is this the official X (Twitter) API?
