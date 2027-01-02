@@ -174,7 +174,7 @@ Across Xquik products, action credit costs follow this schedule.
 Compare live [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or manage plans in [billing](https://dashboard.xquik.com/en/billing).
 
 Standard X (Twitter) API read rate limits allow 500 GET, HEAD, and OPTIONS requests per second per account across all API keys.
-Every authenticated response sends `RateLimit-Policy` and `RateLimit` headers.
+Every authenticated read response sends `RateLimit-Policy` and `RateLimit` headers.
 Requests over a limit return HTTP `429` with code `rate_limit_exceeded` and a `Retry-After` header.
 See the [rate limits guide](https://docs.xquik.com/guides/rate-limits) to avoid Twitter rate limit exceeded errors.
 
